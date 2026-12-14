@@ -1,0 +1,451 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Iuran Kos — Dashboard</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --navy-dark: #0f294a;
+      --navy-mid: #1e40af;
+      --pastel-blue: #e0ecff;
+      --pastel-mint: #dcfce7;
+      --text-mint: #166534;
+      --pastel-amber: #fef3c7;
+      --text-amber: #92400e;
+      --pastel-rose: #fee2e2;
+      --text-rose: #991b1b;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      max-width: 1060px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    .header-bar {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-mid));
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header-bar h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.2px;
+    }
+
+    .header-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #dbeafe;
+    }
+
+    .date-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--navy-dark);
+    }
+
+    .section-header {
+      margin-top: 28px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--navy-dark);
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-color: var(--navy-dark);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--navy-mid);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.04);
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      margin-top: 10px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 9px 11px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13.5px;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--navy-mid);
+      box-shadow: 0 0 0 3px var(--pastel-blue);
+    }
+
+    button[type="submit"] {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--navy-mid);
+    }
+
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border-soft);
+      padding: 11px 13px;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: var(--pastel-blue);
+      color: var(--navy-dark);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8faff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-lunas {
+      background: var(--pastel-mint);
+      color: var(--text-mint);
+    }
+
+    .badge-belum {
+      background: var(--pastel-amber);
+      color: var(--text-amber);
+    }
+
+    .flash {
+      padding: 11px 15px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .sukses {
+      background: var(--pastel-mint);
+      color: var(--text-mint);
+      border: 1px solid #bbf7d0;
+    }
+
+    .error {
+      background: var(--pastel-rose);
+      color: var(--text-rose);
+      border: 1px solid #fecaca;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 18px;
+    }
+
+    
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <div>
+      <h1>Manajemen Iuran Kos</h1>
+      <p class="header-subtitle">Pengelolaan Penghuni, Tagihan Bulanan &amp; Tambahan, serta Riwayat Pembayaran</p>
+    </div>
+    <div class="date-pill">Tanggal: {{ hari_ini }}</div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for kategori, pesan in messages %}
+        <div class="flash {{ kategori }}">{{ pesan }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="grid">
+    <div class="card">
+      <h2>Tambah Penghuni</h2>
+      <form method="POST">
+        <input type="hidden" name="aksi" value="tambah_penghuni" />
+        <label>ID Penghuni</label>
+        <input type="text" name="id_penghuni" value="{{ id_penghuni_otomatis }}" required />
+        <label>Nama Lengkap</label>
+        <input type="text" name="nama" placeholder="Masukkan nama penghuni" required />
+        <label>Unit / Kamar</label>
+        <input type="text" name="unit" placeholder="Contoh: Kamar A5" required />
+        <button type="submit">Simpan Penghuni</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Tambah Tagihan</h2>
+      <form method="POST">
+        <input type="hidden" name="aksi" value="tambah_tagihan" />
+        <label>Penghuni</label>
+        <select name="id_penghuni" required>
+          <option value="">-- Pilih Penghuni --</option>
+          {% for p in penghuni_list %}
+            <option value="{{ p.id_penghuni }}">{{ p.id_penghuni }} - {{ p.nama }} ({{ p.unit }})</option>
+          {% endfor %}
+        </select>
+        <label>ID Tagihan</label>
+        <input type="text" name="id_tagihan" value="{{ id_tagihan_otomatis }}" required />
+        <label>Jenis Tagihan</label>
+        <select name="jenis_tagihan" id="jenis_tagihan" onchange="toggleJenis()">
+          <option value="bulanan">Tagihan Bulanan</option>
+          <option value="tambahan">Tagihan Tambahan</option>
+        </select>
+        <label>Periode</label>
+        <input type="text" name="periode" placeholder="2026-12" required />
+        <label>Nominal Dasar (Rp)</label>
+        <input type="number" step="0.01" name="nominal_dasar" required />
+        <div id="field_bulanan">
+          <label>Jatuh Tempo (YYYY-MM-DD)</label>
+          <input type="date" name="jatuh_tempo" value="{{ hari_ini }}" />
+        </div>
+        <div id="field_tambahan" style="display:none;">
+          <label>Keterangan</label>
+          <input type="text" name="keterangan" placeholder="Biaya kebersihan / laundry" />
+        </div>
+        <button type="submit">Simpan Tagihan</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Catat Pembayaran</h2>
+      <form method="POST" action="{{ url_for('iuran.bayar') }}">
+        <label>ID Pembayaran</label>
+        <input type="text" name="id_pembayaran" value="{{ id_bayar_otomatis }}" required />
+        <label>Pilih Tagihan (Belum Lunas)</label>
+        <select name="id_tagihan" id="select_tagihan_bayar" onchange="isiNominalOtomatis()" required>
+          <option value="" data-nominal="">-- Pilih Tagihan --</option>
+          {% for item in data_tagihan %}
+            {% set t = item.obj %}
+            {% if not t.status_lunas %}
+              <option value="{{ t.id_tagihan }}" data-nominal="{{ item.estimasi_total }}">
+                {{ t.id_tagihan }} - {{ t.penghuni.nama }} ({{ t.periode }}) • Rp {{ "{:,.0f}".format(item.estimasi_total) }}
+              </option>
+            {% endif %}
+          {% endfor %}
+        </select>
+        <label>Tanggal Bayar</label>
+        <input type="date" name="tanggal_bayar" value="{{ hari_ini }}" required />
+        <label>Nominal Bayar (Rp)</label>
+        <input type="number" step="0.01" name="nominal" id="input_nominal_bayar" placeholder="Otomatis terisi saat tagihan dipilih" required />
+        <button type="submit">Proses Pembayaran</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Daftar Tagihan</h2>
+    <div class="filter-group">
+      <button type="button" class="filter-btn active" onclick="filterTagihan('semua', this)">Semua</button>
+      <button type="button" class="filter-btn" onclick="filterTagihan('belum', this)">Belum Lunas</button>
+      <button type="button" class="filter-btn" onclick="filterTagihan('lunas', this)">Lunas</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table id="tabel_tagihan">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Penghuni</th>
+          <th>Periode</th>
+          <th>Nominal Dasar</th>
+          <th>Estimasi Total (Hari Ini)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in data_tagihan %}
+          {% set t = item.obj %}
+          <tr data-status="{{ 'lunas' if t.status_lunas else 'belum' }}">
+            <td><strong>{{ t.id_tagihan }}</strong></td>
+            <td>{{ t.penghuni.nama }} ({{ t.penghuni.unit }})</td>
+            <td>{{ t.periode }}</td>
+            <td>Rp {{ "{:,.0f}".format(t.nominal_dasar) }}</td>
+            <td>Rp {{ "{:,.0f}".format(item.estimasi_total) }}</td>
+            <td>
+              {% if t.status_lunas %}
+                <span class="badge badge-lunas">Lunas</span>
+              {% else %}
+                <span class="badge badge-belum">Belum Lunas</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="empty-msg">Belum ada data tagihan.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-header">
+    <h2>Riwayat Pembayaran</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID Bayar</th>
+          <th>ID Tagihan</th>
+          <th>Penghuni</th>
+          <th>Periode</th>
+          <th>Tanggal Bayar</th>
+          <th>Jumlah Bayar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in riwayat_list %}
+          <tr>
+            <td><strong>{{ r.id_pembayaran }}</strong></td>
+            <td>{{ r.id_tagihan }}</td>
+            <td>{{ r.nama_penghuni }} ({{ r.unit }})</td>
+            <td>{{ r.periode }}</td>
+            <td>{{ r.tanggal_bayar }}</td>
+            <td>Rp {{ "{:,.0f}".format(r.jumlah_bayar) }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="empty-msg">Belum ada riwayat pembayaran.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function toggleJenis() {
+      const jenis = document.getElementById("jenis_tagihan").value;
+      document.getElementById("field_bulanan").style.display = jenis === "bulanan" ? "block" : "none";
+      document.getElementById("field_tambahan").style.display = jenis === "tambahan" ? "block" : "none";
+    }
+
+    function isiNominalOtomatis() {
+      const select = document.getElementById("select_tagihan_bayar");
+      const selected = select.options[select.selectedIndex];
+      const nominal = selected.getAttribute("data-nominal");
+      document.getElementById("input_nominal_bayar").value = nominal || "";
+    }
+
+    function filterTagihan(status, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const rows = document.querySelectorAll("#tabel_tagihan tbody tr[data-status]");
+      rows.forEach(row => {
+        if (status === "semua" || row.getAttribute("data-status") === status) {
+          row.style.display = "";
+        } else {
+          row.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
