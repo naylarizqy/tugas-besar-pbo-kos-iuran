@@ -10,13 +10,25 @@ iuran_bp = Blueprint("iuran", __name__)
 
 
 def buat_repo() -> RepositoryIuran:
-    return TagihanRepository(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", ""),
-        database=os.getenv("DB_NAME", "db_kos_iuran"),
-    )
+    host = os.getenv("DB_HOST") or os.getenv("MYSQLHOST") or "localhost"
+    user = os.getenv("DB_USER") or os.getenv("MYSQLUSER") or "root"
+    password = os.getenv("DB_PASSWORD")
+    if password is None:
+        password = os.getenv("MYSQLPASSWORD") or ""
+    database = os.getenv("DB_NAME") or os.getenv("MYSQLDATABASE") or "db_kos_iuran"
+    port_raw = os.getenv("DB_PORT") or os.getenv("MYSQLPORT") or "3306"
+    try:
+        port = int(port_raw)
+    except ValueError:
+        port = 3306
 
+    return TagihanRepository(
+        host=host,
+        user=user,
+        password=password,
+        database=database,
+        port=port,
+    )
 
 def buat_id_otomatis(awalan: str, daftar_id: list[str]) -> str:
     angka_terbesar = 0

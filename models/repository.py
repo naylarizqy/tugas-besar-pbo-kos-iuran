@@ -7,6 +7,17 @@ from models.pembayaran import PembayaranIuran
 
 class RepositoryIuran(ABC):
     @abstractmethod
+    def _connect(self):
+        if getattr(self, "_TagihanRepository__conn", None) is None or not self.__conn.is_connected():
+            self.__conn = mysql.connector.connect(
+                host=self._host,
+                user=self._user,
+                password=self._password,
+                database=self._database,
+                port=self._port,
+            )
+        return self.__conn
+
     def tutup_koneksi(self) -> None:
         pass
 
@@ -44,12 +55,18 @@ class RepositoryIuran(ABC):
 
 
 class TagihanRepository(RepositoryIuran):
-    def __init__(self, host="localhost", user="root", password="", database="db_kos_iuran"):
+    def __init__(self, host="localhost", user="root", password="", database="db_kos_iuran", port: int = 3306):
+        self._host = host
+        self._user = user
+        self._password = password
+        self._database = database
+        self._port = port
         self.__conn = mysql.connector.connect(
             host=host,
             user=user,
             password=password,
             database=database,
+                port=port,
         )
 
     def tutup_koneksi(self) -> None:
